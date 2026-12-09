@@ -252,5 +252,121 @@ body{
   addEventListener('scroll', revealPassed, {passive:true});
 })();
 </script>
+
+<script>
+/* Desktop only: equalize every hemistich to the longest one,
+   using kashida (tatweel) plus a little space between words.
+   Mobile keeps the original text and spacing. */
+(function(){
+  var TAT = "\u0640";
+  var lines = Array.prototype.slice.call(document.querySelectorAll(".poem .ln"));
+  lines.forEach(function(el){ el.dataset.orig = el.textContent; });
+
+  function isMark(ch){
+    var c = ch.charCodeAt(0);
+    return (c >= 0x064B && c <= 0x065F) || c === 0x0670 || (c >= 0x06D6 && c <= 0x06ED) || c === 0x0640;
+  }
+  var noForward = "اأإآٱدذرزوؤةىيء";
+  var noBackward = "ء";
+  function connectsForward(ch){ return noForward.indexOf(ch) === -1 && ch !== " "; }
+  function connectsBackward(ch){ return noBackward.indexOf(ch) === -1 && ch !== " "; }
+
+  function clusters(text){
+    var out = [];
+    for (var i = 0; i < text.length; i++){
+      var ch = text[i];
+      if (isMark(ch) && out.length){ out[out.length-1].text += ch; }
+      else out.push({base: ch, text: ch});
+    }
+    return out;
+  }
+  function sitesOf(text){
+    var cs = clusters(text);
+    var sites = [];
+    for (var i = 0; i < cs.length - 1; i++){
+      if (cs[i].base === " " || cs[i+1].base === " ") continue;
+      if (connectsForward(cs[i].base) && connectsBackward(cs[i+1].base)){
+        var lamAlef = cs[i].base === "ل" && "اأإآ".indexOf(cs[i+1].base) !== -1;
+        sites.push({after: i, lamAlef: lamAlef});
+      }
+    }
+    return {cs: cs, sites: sites};
+  }
+  function build(text, counts){
+    var info = sitesOf(text);
+    var add = {};
+    info.sites.forEach(function(s, idx){ add[s.after] = counts[idx] || 0; });
+    var out = "";
+    info.cs.forEach(function(c, i){
+      out += c.text;
+      if (add[i]) out += TAT.repeat(add[i]);
+    });
+    return out;
+  }
+  function widthOf(el){ return el.getBoundingClientRect().width; }
+
+  function restore(){
+    lines.forEach(function(el){
+      el.textContent = el.dataset.orig;
+      el.style.wordSpacing = "";
+      el.style.width = "";
+    });
+  }
+
+  function equalize(){
+    restore();
+    if (window.innerWidth <= 699) return;
+    var widths = lines.map(widthOf);
+    var target = Math.max.apply(null, widths);
+    lines.forEach(function(el, li){
+      var text = el.dataset.orig;
+      var deficit = target - widths[li];
+      if (deficit < 1.2) return;
+      var info = sitesOf(text);
+      var usable = info.sites.map(function(s, idx){ return idx; }).filter(function(idx){ return !info.sites[idx].lamAlef; });
+      if (!usable.length) usable = info.sites.map(function(s, idx){ return idx; });
+      var counts = info.sites.map(function(){ return 0; });
+      // fill most of the deficit with distributed kashida, leave a modest remainder for word spaces
+      var spaceCount = (text.match(/ /g) || []).length;
+      var guard = 0;
+      while (guard++ < 80){
+        // pick the usable site with the fewest tatweels, preferring spread
+        var best = -1, bestCount = 1e9;
+        usable.forEach(function(idx){
+          if (counts[idx] < bestCount){ bestCount = counts[idx]; best = idx; }
+        });
+        if (best < 0) break;
+        counts[best] += 1;
+        el.textContent = build(text, counts);
+        var w = widthOf(el);
+        var left = target - w;
+        // stop adding kashida when the remainder is small enough for gentle word spacing
+        var gentle = spaceCount ? Math.max(6, target * 0.018) * spaceCount : 0;
+        if (left <= gentle || left < 1.5){
+          if (left < -0.6){ counts[best] -= 1; el.textContent = build(text, counts); }
+          break;
+        }
+      }
+      var now = widthOf(el);
+      var remain = target - now;
+      if (spaceCount && remain > 0.4){
+        el.style.wordSpacing = (remain / spaceCount).toFixed(3) + "px";
+      }
+      // lock the line box to the target so both edges meet even if a fraction remains
+      el.style.width = target.toFixed(2) + "px";
+      el.style.display = "inline-block";
+    });
+  }
+
+  function run(){
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalize);
+    else equalize();
+  }
+  run();
+  var t;
+  window.addEventListener("resize", function(){ clearTimeout(t); t = setTimeout(equalize, 60); });
+})();
+</script>
+
 </body>
 </html>
