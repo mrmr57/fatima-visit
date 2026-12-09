@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>حسين البَيابِي</title>
+<style>
+@font-face{font-family:"Amiri";src:url("Amiri-Bold.ttf") format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:"Amiri";src:url("Amiri-Regular.ttf") format("truetype");font-weight:400;font-display:block}
+:root{
+  --paper:#F4F2EF;
+  --ink:#0A0908;
+  --head:#666561;
+  --sig:#2D2C28;
+  --place:#6E6A64;
+  --line:#8E8C86;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper) url("paper-texture.jpg") center top / 1080px auto repeat}
+body{
+  min-height:100vh;
+  color:var(--ink);
+  font-family:"Amiri",serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.page{display:flex;flex-direction:column;align-items:center;min-height:100vh}
+
+.kicker{
+  display:flex;align-items:center;justify-content:center;
+  width:min(92vw,860px);
+  margin-top:clamp(42px,7.2vh,78px);
+  gap:clamp(14px,2.4vw,28px);
+}
+.kicker span{
+  font-weight:400;
+  color:var(--head);
+  font-size:clamp(20px,2.5vw,30px);
+  line-height:1.6;
+  white-space:nowrap;
+}
+.kicker i{
+  flex:1 1 auto;
+  height:1px;
+  background:var(--line);
+  opacity:.85;
+  max-width:280px;
+}
+
+.poem{
+  width:min(96vw,1320px);
+  margin-top:clamp(70px,16vh,190px);
+  display:grid;
+  grid-template-columns:max-content max-content;
+  justify-content:center;
+  column-gap:2.8em;
+  row-gap:.72em;
+  font-weight:700;
+  color:var(--ink);
+  font-size:min(54px, calc(96vw / 22.6));
+  line-height:1.9;
+}
+.poem .bayt{display:contents}
+.poem .ln{white-space:nowrap}
+.poem .sadr{justify-self:start;text-align:right}
+.poem .ajuz{justify-self:end;text-align:left}
+
+.sig{
+  margin-top:clamp(56px,9vh,110px);
+  text-align:center;
+  color:var(--sig);
+}
+.sig .name{
+  font-weight:700;
+  font-size:clamp(22px,2.8vw,32px);
+  line-height:1.7;
+  display:flex;align-items:center;justify-content:center;gap:.55em;
+}
+.sig .name b{font-weight:700}
+.sig .name .dot{font-weight:400;opacity:.7;font-size:.72em}
+.sig .name{flex-wrap:nowrap;white-space:nowrap}
+.dia{
+  width:.34em;height:.34em;
+  background:currentColor;
+  transform:rotate(45deg);
+  display:inline-block;
+  flex:0 0 auto;
+}
+.sig .meta{
+  margin-top:.15em;
+  font-weight:400;
+  color:var(--place);
+  font-size:clamp(11px,1.15vw,14px);
+  line-height:1.7;
+  opacity:.72;
+}
+
+.art{
+  width:100%;
+  margin-top:clamp(28px,5vh,64px);
+  line-height:0;
+}
+.art img{
+  width:100%;
+  height:auto;
+  display:block;
+  /* fade the top edge into the paper so the join is invisible */
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 100%);
+  mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 100%);
+}
+
+/* entrance, same calm timing as the first page */
+.kicker,.poem .ln,.sig .name,.sig .meta,.art{opacity:0}
+.kicker{animation:fade 1.1s ease forwards .15s}
+.poem .ln{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--v) * .38s + var(--d))}
+.sig .name{animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:3.3s}
+.sig .meta{animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.sig .meta:nth-of-type(2){animation-delay:3.5s}
+.sig .meta:nth-of-type(3){animation-delay:3.7s}
+.art{animation:fade 1.6s ease forwards 4.05s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){
+  .kicker,.poem .ln,.sig .name,.sig .meta,.art{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+}
+@media (max-width:699px){
+  .poem{
+    display:flex;
+    flex-direction:column;
+    width:min(94vw,980px);
+    font-size:min(clamp(32px,8.4vw,68px), calc(90vw / 9.8));
+    line-height:1.7;
+  }
+  .poem .bayt{display:flex;flex-direction:column;width:100%;margin-bottom:.9em}
+  .poem .bayt:last-child{margin-bottom:0}
+  .poem .sadr{align-self:flex-start}
+  .poem .ajuz{align-self:flex-end;margin-top:.06em}
+}
+@media (min-width:900px){
+  .poem{margin-top:clamp(90px,14vh,180px)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker"><i></i><span>في رِحابِ الجَواد</span><i></i></div>
+
+  <div class="poem">
+    <div class="bayt"><span class="ln sadr" style="--v:0;--d:0s">يَقُول النَّاسُ مَا لَكَ لَا تُبَالِي</span><span class="ln ajuz" style="--v:0;--d:.16s">بِخَطبٍ جَلَّ أو أمرٍ يُرَادُ</span></div>
+    <div class="bayt"><span class="ln sadr" style="--v:1;--d:0s">فُقُلتُ لَهُم أَلَا تَدرونَ أنِّي</span><span class="ln ajuz" style="--v:1;--d:.16s">قَصَدتُ دِيَارَ مَن يَهوَى الفُؤَادُ</span></div>
+    <div class="bayt"><span class="ln sadr" style="--v:2;--d:0s">وَفِي بَابِ الجَوادِ سَأَلتُ جُودًا</span><span class="ln ajuz" style="--v:2;--d:.16s">وَلَا عَجَبٌ إِذا جَادَ الجَوادُ</span></div>
+    <div class="bayt"><span class="ln sadr" style="--v:3;--d:0s">فَكَم فَرَّجتَ مَولَايَ الرَّزَايَا</span><span class="ln ajuz" style="--v:3;--d:.16s">وَكَم هَانَت بِكَ الكُرَبُ الشِّدَادُ</span></div>
+    <div class="bayt"><span class="ln sadr" style="--v:4;--d:0s">وَكَم شَافِيتَ يَا مَولَايَ نَاسًا</span><span class="ln ajuz" style="--v:4;--d:.16s">أُقِيمَ عَلَى مَنَايَاهُم حِدَادُ</span></div>
+    <div class="bayt"><span class="ln sadr" style="--v:5;--d:0s">قَصَدتُكَ سَيِّدِى دُونَ البَرَايَا</span><span class="ln ajuz" style="--v:5;--d:.16s">فَأنتَ البَابُ بَل أَنتَ المُرَادُ</span></div>
+  </div>
+
+  <div class="sig">
+    <div class="name"><i class="dia"></i><b>حسين البَيابِي</b><span class="dot">•</span><b>أبو فاطِمة</b><i class="dia"></i></div>
+    <div class="meta">بَغداد • حَرمُ الجَوادَين</div>
+    <div class="meta">١٤٤٨/٣/٦ • 2026/8/19</div>
+  </div>
+
+  <div class="art">
+    <picture>
+      <source media="(max-width:699px)" srcset="art-mobile.jpg">
+      <img src="art-desktop.jpg" alt="">
+    </picture>
+  </div>
+</div>
+</body>
+</html>
