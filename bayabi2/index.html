@@ -98,8 +98,8 @@ body{
   height:auto;
   display:block;
   /* fade the top edge into the paper so the join is invisible */
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 100%);
-  mask-image:linear-gradient(to bottom, transparent 0, #000 9%, #000 100%);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.18) 7%, rgba(0,0,0,.48) 14%, rgba(0,0,0,.78) 20%, #000 27%, #000 100%);
+  mask-image:linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.18) 7%, rgba(0,0,0,.48) 14%, rgba(0,0,0,.78) 20%, #000 27%, #000 100%);
 }
 
 /* entrance, same calm timing as the first page */
@@ -140,6 +140,12 @@ body{
 @media (min-width:900px){
   .poem{margin-top:clamp(90px,14vh,180px)}
 }
+
+/* scroll reveal: elements below the fold wait until they scroll into view */
+.hold,.hold *{animation-play-state:paused!important}
+
+.rule.soon::before,.rule.soon::after{animation-delay:.05s}
+.rule.soon i{animation-delay:0s}
 </style>
 </head>
 <body>
@@ -164,10 +170,71 @@ body{
 
   <div class="art">
     <picture>
-      <source media="(max-width:699px)" srcset="art-mobile.jpg">
-      <img src="art-desktop.jpg" alt="">
+      <source media="(max-width:699px)" srcset="art-mobile-blend.jpg">
+      <img src="art-desktop-blend.jpg" alt="">
     </picture>
   </div>
 </div>
+<script>
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  var groups=[
+    {els:['.kicker']},
+    {els:['.poem .bayt'], each:true},
+    {els:['.rule','.sig']},
+    {els:['.art']}
+  ];
+  var targets=[];
+  groups.forEach(function(g){
+    document.querySelectorAll(g.els.join(',')).forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if (r.height===0 && el.firstElementChild) r=el.firstElementChild.getBoundingClientRect();
+      if (r.top < window.innerHeight*0.92 && r.bottom > 0) return; // visible on load: play as before
+      var hold=[el];
+      if (el.classList.contains('bayt')) hold=Array.prototype.slice.call(el.querySelectorAll('.ln'));
+      if (el.classList.contains('sig')) hold=hold.concat(Array.prototype.slice.call(el.children));
+      hold.forEach(function(h){h.classList.add('hold')});
+      var obs=el;
+      if (el.getBoundingClientRect().height===0 && el.firstElementChild) obs=el.firstElementChild;
+      targets.push({el:el, obs:obs, hold:hold});
+    });
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var t=targets.find(function(x){return x.obs===e.target});
+      if(!t || t.done) return;
+      t.done=true;
+      t.hold.forEach(function(h){h.classList.remove('hold')});
+      // start promptly on reveal, keeping the same order and spacing
+      if (t.el.classList.contains('bayt')) {
+        t.hold.forEach(function(h){ h.style.animationDelay = h.classList.contains('ajuz') ? '.16s' : '0s'; });
+      } else if (t.el.classList.contains('sig') || t.el.classList.contains('rule')) {
+        document.querySelectorAll('.rule').forEach(function(r){ r.classList.add('soon'); });
+        var kids=document.querySelectorAll('.sig > div');
+        kids.forEach(function(k,i){ k.style.animationDelay = (0.35 + i*0.2).toFixed(2)+'s'; });
+      } else if (t.el.classList.contains('art')) {
+        t.el.style.animationDelay = '.1s';
+      }
+      io.unobserve(e.target);
+    });
+  },{threshold:0.2, rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(function(t){io.observe(t.obs)});
+  // safety: anything already scrolled past (fast fling, jump) is revealed too
+  function revealPassed(){
+    targets.forEach(function(t){
+      if (t.done) return;
+      var r=t.obs.getBoundingClientRect();
+      if (r.bottom < 0) {
+        t.done=true;
+        t.hold.forEach(function(h){h.classList.remove('hold')});
+        io.unobserve(t.obs);
+      }
+    });
+  }
+  addEventListener('scroll', revealPassed, {passive:true});
+})();
+</script>
 </body>
 </html>
