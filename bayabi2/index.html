@@ -63,12 +63,12 @@ body{
   display:grid;
   grid-template-columns:max-content max-content;
   justify-content:center;
-  column-gap:2.8em;
-  row-gap:.72em;
+  column-gap:3.21839em;
+  row-gap:.82759em;
   font-weight:700;
   color:var(--ink);
-  font-size:min(54px, calc(96vw / 22.6));
-  line-height:1.9;
+  font-size:min(46.98px, calc(96vw / 25.98));
+  line-height:2.18391;
 }
 .poem .bayt{display:contents}
 .poem .ln{white-space:nowrap}
@@ -134,13 +134,15 @@ body{
     display:flex;
     flex-direction:column;
     width:min(94vw,980px);
-    font-size:min(clamp(32px,8.4vw,68px), calc(90vw / 9.8));
-    line-height:1.7;
+    font-size:min(clamp(27.84px,7.308vw,59.16px), calc(90vw / 11.264));
+    line-height:1.95402;
   }
-  .poem .bayt{display:flex;flex-direction:column;width:100%;margin-bottom:.9em}
+  .poem .bayt{display:flex;flex-direction:column;width:100%;margin-bottom:1.03448em}
   .poem .bayt:last-child{margin-bottom:0}
   .poem .sadr{align-self:flex-start}
-  .poem .ajuz{align-self:flex-end;margin-top:.06em}
+  .poem .ajuz{align-self:flex-end;margin-top:.068966em}
+  /* mobile only: pull sadr/ajuz inward from the screen edges (target ~30px at 390w) */
+  .poem{padding-inline:4.616vw}
 }
 @media (min-width:900px){
   .poem{margin-top:clamp(90px,14vh,180px)}
