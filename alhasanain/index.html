@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2e2119">
+<link rel="icon" href="data:,">
+<title>متجر الحسنين | أجود أنواع البخور الفاخر</title>
+<meta name="description" content="متجر الحسنين — أجود أنواع البخور الفاخر. عرض شهر رجب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --m1:#6b4c37; --m2:#2e2119; --m3:#45301f;
+  --peach:#f2cfae; --peach2:#e8b98f; --peach3:#c98a5f; --peachInk:#9a5d38;
+  --ink:#3a2c22; --ink2:#5f4c3e; --ink3:#7a6656;
+  --ivory:#f6efe4; --sand:#ece1cf; --line:#e0d1bb;
+  --ruqaa:'Aref Ruqaa','Amiri',serif;
+  --body:'Tajawal','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --pop:cubic-bezier(.2,.8,.3,1.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--m2);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.8}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+
+/* ---------- fixed stage: ivory paper under a mocha layer whose opacity follows the scroll ---------- */
+.stage{position:fixed;inset:0;pointer-events:none}
+#bgIvory{z-index:0;background:var(--ivory) url("paper-texture.jpg") center top / 1080px auto repeat}
+#bgDark{z-index:0;background:radial-gradient(120% 85% at 50% 58%,var(--m1) 0%,var(--m3) 48%,var(--m2) 100%);will-change:opacity}
+#heroSmoke{filter:blur(5px)}
+#heroSmokeF{filter:blur(.6px)}
+#heroRim{filter:blur(1.5px)}
+#bgDark::before{content:"";position:absolute;inset:0;background:url("paper-grain-overlay.jpg") center top / 1080px auto repeat;mix-blend-mode:overlay;opacity:.45}
+#bgDark::after{content:"";position:absolute;inset:0;opacity:.09;mix-blend-mode:soft-light;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .84 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#chipsBack{z-index:1}
+#smokeL,#smokeD{z-index:2;overflow:hidden}
+#smokeFx{z-index:7;overflow:hidden}
+.swp{position:absolute;left:0;top:0;will-change:transform,opacity;opacity:0;pointer-events:none;user-select:none}
+#chipsFront{z-index:6}
+main,footer{position:relative;z-index:3}
+
+/* ---------- oud chips ---------- */
+.chip{position:absolute;left:0;top:0;will-change:transform}
+.chip svg{display:block;width:100%;height:100%;overflow:visible;animation:chipFloat var(--fd,9s) ease-in-out infinite alternate}
+@keyframes chipFloat{from{transform:translateY(-8px) rotate(calc(var(--r0,0deg) - 9deg))}to{transform:translateY(8px) rotate(calc(var(--r0,0deg) + 9deg))}}
+.chip.far{filter:blur(1.4px);opacity:.75}
+.chip.near{filter:blur(2.2px)}
+
+/* ---------- hero / intro ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9svh 24px 15svh;color:var(--peach);cursor:default}
+.hs{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>*:not(.hs):not(.skip):not(.cue){position:relative;z-index:1}
+.hero .skip{z-index:2}
+.hero .cue{position:absolute}
+.rajab{font-size:.95rem;letter-spacing:4px;color:var(--peach2);font-weight:500;display:inline-flex;align-items:center;gap:12px}
+.rajab::before,.rajab::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6;transform:scaleX(0);transition:transform 1.2s var(--ease) .3s}
+.hero.p4 .rajab::before,.hero.p4 .rajab::after{transform:scaleX(1)}
+.name{font-family:var(--ruqaa);font-weight:700;font-size:clamp(64px,19.5vw,156px);line-height:1.5;margin:.08em 0 0;color:var(--peach);
+  color:transparent;opacity:1}
+.tagline{font-size:clamp(1.05rem,4.4vw,1.45rem);font-weight:400;color:#ead3bd;letter-spacing:.5px;margin-top:-.2em}
+.ember{position:relative;width:16px;height:16px;margin:44px auto 34px;border-radius:50%;opacity:0;transform:scale(.2)}
+.ember::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,90,.55) 0%,rgba(232,140,70,.22) 35%,rgba(232,140,70,0) 70%);animation:breathe 2.6s ease-in-out infinite}
+.ember::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 45% 40%,#fff1d6 0%,#ffb26b 38%,#d8642c 70%,#8c3416 100%);box-shadow:0 0 14px 4px rgba(255,150,70,.55);animation:flicker 1.7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.85);opacity:.75}50%{transform:scale(1.18);opacity:1}}
+@keyframes flicker{0%,100%{transform:scale(1);opacity:1}35%{transform:scale(.9);opacity:.85}60%{transform:scale(1.06);opacity:1}}
+.hero .cta{margin-top:56px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:13px 30px;border-radius:999px;font-family:var(--body);font-weight:500;font-size:1.02rem;line-height:1.4;border:1px solid currentColor;transition:transform .35s var(--ease),background .35s,color .35s,box-shadow .35s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pill svg{width:19px;height:19px;fill:currentColor}
+.pill:active{transform:scale(.96)}
+.pill.solid{background:var(--peach);border-color:var(--peach);color:#3a271b;box-shadow:0 10px 30px rgba(242,207,174,.18)}
+.pill.solid:hover{box-shadow:0 14px 40px rgba(242,207,174,.32);transform:translateY(-2px)}
+.pill.ghost{color:var(--peach);border-color:rgba(242,207,174,.5)}
+.pill.ghost:hover{background:rgba(242,207,174,.08);transform:translateY(-2px)}
+.cue{position:absolute;bottom:calc(4svh + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.82rem;color:rgba(242,207,174,.75);letter-spacing:1px}
+.cue i{display:block;width:1px;height:38px;background:linear-gradient(to bottom,rgba(242,207,174,0),rgba(242,207,174,.8));transform-origin:top;animation:cueLine 2.2s var(--ease) infinite}
+@keyframes cueLine{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(14px);opacity:0}}
+.skip{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;font-size:.8rem;color:rgba(242,207,174,.7);background:transparent;border:1px solid rgba(242,207,174,.3);border-radius:99px;padding:4px 14px;cursor:pointer;transition:opacity .6s}
+.hero.done .skip{opacity:0;pointer-events:none}
+
+/* intro choreography (stage classes p1..p5 added by the timeline) */
+.hero .rajab,.hero .tagline,.hero .cta,.hero .cue{opacity:0}
+.hero.p1 .ember{animation:emberIn 1s var(--pop) forwards}
+@keyframes emberIn{to{opacity:1;transform:scale(1)}}
+.hero.p3 .tagline{animation:rise 1.1s var(--ease) forwards}
+.hero.p4 .rajab{animation:rise 1.1s var(--ease) forwards}
+.hero.p5 .cta{animation:rise 1.1s var(--ease) forwards}
+.hero.p5 .cue{animation:fade 1.4s ease forwards .5s}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- story band: the gift offer ---------- */
+.story{position:relative;min-height:96svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:12svh 26px}
+.offer{--d:1;max-width:900px;color:rgb(calc(58 + 184*var(--d)),calc(44 + 163*var(--d)),calc(34 + 140*var(--d)))}
+.offer .k{display:block;font-size:.85rem;letter-spacing:5px;margin-bottom:22px;opacity:.75}
+.offer h2{font-family:var(--ruqaa);font-weight:700;font-size:clamp(2.3rem,10.5vw,5rem);line-height:1.6}
+.offer .w{display:inline-block;opacity:0;transform:translateY(26px);filter:blur(8px)}
+.offer.in .w{animation:rise 1.1s var(--ease) forwards;animation-delay:calc(.15s + var(--i)*.13s)}
+.offer .hl{position:relative;color:rgb(calc(154 + 88*var(--d)),calc(93 + 114*var(--d)),calc(56 + 118*var(--d)))}
+.offer .hl::after{content:"";position:absolute;right:4%;left:4%;bottom:.18em;height:2px;border-radius:2px;background:currentColor;opacity:.55;transform:scaleX(0);transform-origin:right;transition:transform 1.2s var(--ease) 1.3s}
+.offer.in .hl::after{transform:scaleX(1)}
+.giftmini{display:block;width:64px;height:64px;margin:30px auto 0;opacity:0;transform:translateY(16px) scale(.8)}
+.offer.in .giftmini{animation:giftIn 1s var(--pop) forwards 1.5s}
+@keyframes giftIn{to{opacity:1;transform:none}}
+.giftmini .lid{transform-box:fill-box;transform-origin:15% 100%;animation:lidPeek 3.4s var(--ease) infinite 2.6s}
+@keyframes lidPeek{0%,62%,100%{transform:none}72%{transform:translateY(-5px) rotate(-14deg)}84%{transform:translateY(-2px) rotate(-5deg)}}
+.giftmini .glint{opacity:0;transform-box:fill-box;transform-origin:center;animation:glint 3.4s ease infinite 2.6s}
+@keyframes glint{0%,64%,100%{opacity:0;transform:translateY(0) scale(.4)}74%{opacity:1;transform:translateY(-10px) scale(1)}90%{opacity:0;transform:translateY(-18px) scale(.6)}}
+
+/* ---------- section headings ---------- */
+.sec{position:relative;padding:12svh 0 10svh}
+.wrap{width:min(1140px,90%);margin-inline:auto}
+.head{text-align:center;margin-bottom:56px}
+.head .k{display:block;font-size:.8rem;letter-spacing:5px;color:var(--peachInk);margin-bottom:6px}
+.head h2{font-family:var(--ruqaa);font-weight:700;font-size:clamp(2.6rem,11vw,4.4rem);line-height:1.5;color:var(--ink);text-shadow:0 1px 0 rgba(255,255,255,.85),0 4px 8px rgba(90,60,40,.16)}
+.head p{color:var(--ink2);margin-top:4px}
+.rv{opacity:0;transform:translateY(22px);filter:blur(6px)}
+.rv.in{animation:rise 1.1s var(--ease) forwards;animation-delay:var(--dl,0s)}
+
+/* ---------- product cards ---------- */
+.grid{display:grid;grid-template-columns:1fr;gap:34px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:30px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr);gap:22px}}
+.card{position:relative;perspective:900px;opacity:0}
+.card .ci{position:relative;background:linear-gradient(170deg,rgba(252,248,241,.94),rgba(246,238,226,.9));border:1px solid var(--line);border-radius:24px;padding:42px 26px 30px;text-align:center;
+  box-shadow:0 24px 60px -28px rgba(70,45,28,.35),0 2px 6px rgba(70,45,28,.05);transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;will-change:transform}
+.card .ci::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(240px 160px at var(--mx,50%) var(--my,0%),rgba(255,255,255,.7),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .4s}
+.card:hover .ci::before,.card.touch .ci::before{opacity:1}
+.card:hover .ci{box-shadow:0 34px 70px -26px rgba(70,45,28,.42),0 2px 6px rgba(70,45,28,.05)}
+.idx{position:absolute;top:16px;right:22px;font-size:.78rem;letter-spacing:2px;color:var(--ink3)}
+.card h3{font-family:var(--ruqaa);font-weight:700;font-size:1.75rem;line-height:1.6;color:var(--ink);margin:6px 0 4px}
+.card .hair{height:1px;width:42%;margin:10px auto 18px;background:linear-gradient(90deg,transparent,var(--peach3),transparent);transform:scaleX(0)}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 2px;border-top:1px solid rgba(224,209,187,.7)}
+.row:first-of-type{border-top:0}
+.row span{color:var(--ink2);font-size:.95rem}
+.row b{font-weight:700;font-size:1.55rem;color:var(--ink);font-variant-numeric:tabular-nums;position:relative}
+.row b small{font-size:.8rem;font-weight:400;color:var(--ink3);margin-inline-start:5px}
+.row.old b{color:var(--ink3);font-weight:500;font-size:1.2rem}
+.row.old b .strike{position:absolute;right:-4px;left:-4px;top:52%;height:2px;border-radius:2px;background:var(--peach3);transform:scaleX(0);transform-origin:right}
+.tag{position:absolute;top:14px;left:18px;font-size:.78rem;font-weight:500;letter-spacing:1px;color:var(--peachInk);padding:2px 12px;border:1px solid rgba(201,138,95,.55);border-radius:99px;opacity:0;transform:scale(.6)}
+.tag::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--peach3);opacity:0}
+.card .st{opacity:0;transform:translateY(14px);filter:blur(5px)}
+
+.card.in .st{animation:rise .9s var(--ease) forwards;animation-delay:calc(.45s + var(--i)*.12s)}
+.card.in .hair{animation:draw 1s var(--ease) forwards .75s}
+@keyframes draw{to{transform:scaleX(1)}}
+.card.r1.in{animation:lift 1.4s var(--ease) forwards}
+@keyframes lift{from{opacity:0;transform:translateY(90px) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.card.r2.in{animation:swingR 1.4s var(--ease) forwards}
+@keyframes swingR{from{opacity:0;transform:translate(-50px,70px) rotate(-5deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.card.r3.in{animation:swingL 1.4s var(--ease) forwards}
+@keyframes swingL{from{opacity:0;transform:translate(50px,70px) rotate(5deg);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+.card.r4.in{animation:bloom 1.6s var(--ease) forwards}
+@keyframes bloom{from{opacity:0;transform:translateY(60px) scale(.86);filter:blur(14px)}to{opacity:1;transform:none;filter:blur(0)}}
+.card.r4.in .strike{animation:draw .7s var(--ease) forwards 1.35s}
+.card.r4.in .tag{animation:tagPop .8s var(--pop) forwards 1.9s}
+.card.r4.in .tag::after{animation:ring 2.8s ease-out infinite 2.6s}
+@keyframes tagPop{to{opacity:1;transform:none}}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.45,1.9)}}
+.card.r4 .ci{border-color:rgba(201,138,95,.45)}
+
+/* ---------- calculator ---------- */
+.calc{position:relative;max-width:720px;margin:0 auto;background:linear-gradient(170deg,rgba(252,248,241,.95),rgba(245,237,224,.92));border:1px solid var(--line);border-radius:26px;padding:20px 26px 28px;box-shadow:0 30px 70px -34px rgba(70,45,28,.4)}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 2px;border-bottom:1px solid rgba(224,209,187,.75)}
+.line .nm{flex:1;min-width:0}
+.line .nm b{display:block;font-family:var(--ruqaa);font-weight:700;font-size:1.3rem;color:var(--ink);line-height:1.6}
+.line .nm i{font-style:normal;font-size:.85rem;color:var(--ink3)}
+.stepper{display:flex;align-items:center;gap:6px;direction:ltr}
+.stepper button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(58,44,34,.25);background:rgba(255,255,255,.5);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;transition:transform .25s var(--pop),background .25s,color .25s,border-color .25s;-webkit-tap-highlight-color:transparent}
+.stepper button:hover{border-color:var(--ink)}
+.stepper button:active{transform:scale(.88)}
+.stepper button[data-act=inc]{background:var(--ink);border-color:var(--ink);color:var(--peach)}
+.stepper output{min-width:34px;text-align:center;font-weight:700;font-size:1.25rem;color:var(--ink);display:inline-block}
+.stepper output.bump{animation:bump .45s var(--pop)}
+@keyframes bump{40%{transform:scale(1.45) translateY(-3px)}}
+.sub{min-width:78px;text-align:left;color:var(--ink3);font-size:.98rem;transition:color .3s}
+.sub.on{color:var(--ink);font-weight:500}
+.totalbar{display:flex;justify-content:space-between;align-items:center;margin-top:24px;padding:16px 22px;border-radius:18px;background:radial-gradient(140% 120% at 70% 0%,#5a3f2d,#32241a);color:var(--peach);overflow:hidden;position:relative}
+.totalbar span{font-size:1.05rem;color:#e4c8ad}
+.odo{display:inline-flex;direction:ltr;font-size:2.1rem;font-weight:700;line-height:1.15;height:1.15em;overflow:hidden;font-variant-numeric:tabular-nums}
+.odo .dg{display:block;height:1.15em;overflow:hidden}
+.odo .col{display:block;transition:transform .9s var(--ease)}
+.odo .col i{display:block;height:1.15em;font-style:normal;text-align:center}
+.cur{font-size:.95rem;color:#d9bb9e;margin-inline-start:8px}
+.giftzone{display:flex;align-items:center;gap:14px;margin-top:18px;padding:12px 16px;border:1px dashed rgba(201,138,95,.45);border-radius:16px;transition:border-color .5s,background .5s}
+.giftzone.open{border-style:solid;border-color:rgba(201,138,95,.65);background:rgba(242,207,174,.22)}
+.giftbox{flex:none;width:58px;height:58px;overflow:visible}
+.giftbox .lid{transform-box:fill-box;transform-origin:8% 100%;transition:transform .8s var(--pop)}
+.giftzone.open .giftbox .lid{transform:translate(-4px,-14px) rotate(-24deg)}
+.giftbox .sp{opacity:0;transform-box:fill-box;transform-origin:center}
+.giftzone.open .giftbox .sp{animation:spark 1.3s var(--ease) forwards;animation-delay:calc(.25s + var(--i)*.08s)}
+@keyframes spark{0%{opacity:0;transform:translate(0,0) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1)}}
+#gift{flex:1;font-size:.98rem;color:var(--ink2);transition:color .4s}
+#gift.on{color:var(--peachInk);font-weight:700;animation:rise .8s var(--ease)}
+.send{width:100%;justify-content:center;margin-top:20px;background:var(--ink);border-color:var(--ink);color:var(--peach);font-size:1.05rem}
+.send[disabled]{opacity:.35;cursor:not-allowed}
+.send:not([disabled]){animation:breatheBtn 3s ease-in-out infinite}
+@keyframes breatheBtn{50%{box-shadow:0 0 0 7px rgba(58,44,34,.08),0 14px 30px -12px rgba(58,44,34,.5)}}
+.hint{text-align:center;color:var(--ink3);font-size:.85rem;margin-top:14px}
+@media(max-width:480px){.calc{padding:12px 18px 22px}.line{flex-wrap:wrap}.line .nm{flex-basis:100%}.sub{margin-inline-start:auto}.stepper button{width:44px;height:44px}}
+
+/* ---------- footer ---------- */
+footer{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16svh 24px 20svh;color:var(--peach)}
+footer .fname{font-family:var(--ruqaa);font-weight:700;font-size:clamp(3rem,14vw,6rem);line-height:1.5;text-shadow:0 0 36px rgba(242,207,174,.2)}
+footer .contact{font-size:1.05rem;color:#e2c6ab;margin-top:6px}
+footer .tel{display:block;direction:ltr;font-size:clamp(1.7rem,7vw,2.4rem);font-weight:500;letter-spacing:3px;margin:8px 0 26px;color:var(--peach)}
+footer .tel span{display:inline-block;opacity:0;transform:translateY(12px)}
+footer.in .tel span{animation:rise .8s var(--ease) forwards;animation-delay:calc(.6s + var(--i)*.06s)}
+footer .copy{margin-top:44px;font-size:.8rem;color:rgba(242,207,174,.55)}
+.fember{width:9px;height:9px;margin:40px auto 0;border-radius:50%;background:radial-gradient(circle,#ffd9ae,#e08a4f 60%,#8c3c1c);box-shadow:0 0 16px 6px rgba(255,150,70,.3);animation:flicker 2.2s ease-in-out infinite}
+
+.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:18px;z-index:40;width:54px;height:54px;border-radius:50%;background:#25a95a;display:grid;place-items:center;box-shadow:0 8px 22px rgba(30,20,12,.3);opacity:0;transform:scale(.6);transition:opacity .6s,transform .6s var(--pop);pointer-events:none}
+.fab.show{opacity:1;transform:none;pointer-events:auto}
+.fab svg{width:29px;height:29px;fill:#fff}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .rv,.card,.card .st,.offer .w,footer .tel span,.hero .rajab,.hero .tagline,.hero .cta,.hero .cue,.giftmini,.tag{opacity:1!important;transform:none!important;filter:none!important}
+  .card .hair,.strike{transform:none!important}
+  .chip svg{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="wa" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.4-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zM8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.85-.87 2.07 0 1.22.89 2.39 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.17-.48-.29-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.53.07-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48z"/></symbol>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5236"/><stop offset=".45" stop-color="#4b3120"/><stop offset="1" stop-color="#2a1a10"/></linearGradient>
+    <linearGradient id="woodHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c79a72" stop-opacity=".55"/><stop offset="1" stop-color="#c79a72" stop-opacity="0"/></linearGradient>
+    <symbol id="chip1" viewBox="0 0 100 60"><path d="M6 30 L22 8 L58 3 L92 14 L96 34 L74 54 L30 57 L10 46Z" fill="url(#wood)"/><path d="M22 8 L58 3 L92 14 L60 12 L30 16Z" fill="url(#woodHi)"/><g fill="none" stroke="#1d120a" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round"><path d="M14 30 C34 24 58 30 88 24"/><path d="M18 40 C40 36 60 42 84 36"/><path d="M28 19 C46 16 66 20 80 18"/></g><circle cx="62" cy="33" r="2.4" fill="#1d120a" opacity=".5"/></symbol>
+    <symbol id="chip2" viewBox="0 0 80 80"><path d="M12 20 L44 6 L70 22 L74 52 L50 76 L20 68 L6 44Z" fill="url(#wood)"/><path d="M12 20 L44 6 L70 22 L44 18Z" fill="url(#woodHi)"/><g fill="none" stroke="#1d120a" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round"><path d="M14 36 C30 30 50 40 70 32"/><path d="M12 50 C30 46 48 54 68 48"/><path d="M24 62 C36 60 48 64 58 62"/></g></symbol>
+    <symbol id="chip3" viewBox="0 0 110 40"><path d="M4 22 L16 8 L64 4 L104 12 L106 26 L80 36 L24 37Z" fill="url(#wood)"/><path d="M16 8 L64 4 L104 12 L60 10Z" fill="url(#woodHi)"/><g fill="none" stroke="#1d120a" stroke-opacity=".45" stroke-width="1" stroke-linecap="round"><path d="M10 20 C40 16 70 22 100 18"/><path d="M18 29 C46 26 70 31 96 26"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- filter used while the name condenses out of the smoke -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="smk" x="-25%" y="-60%" width="150%" height="220%" color-interpolation-filters="sRGB">
+    <feTurbulence id="smkT" type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="3" seed="4" result="n"/>
+    <feDisplacementMap id="smkD" in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="stage" id="bgIvory"></div>
+<div class="stage" id="bgDark"></div>
+<div class="stage" id="chipsBack" aria-hidden="true"></div>
+<div class="stage" id="smokeL" aria-hidden="true"></div>
+<div class="stage" id="smokeD" aria-hidden="true"></div>
+<div class="stage" id="chipsFront" aria-hidden="true"></div>
+
+<main>
+  <!-- ============ INTRO / HERO ============ -->
+  <header class="hero" id="hero">
+    <canvas class="hs" id="heroSmoke" aria-hidden="true"></canvas>
+    <canvas class="hs" id="heroSmokeF" aria-hidden="true"></canvas>
+    <canvas class="hs" id="heroRim" aria-hidden="true"></canvas>
+    <button class="skip" id="skip" type="button">تخطّي</button>
+    <span class="rajab">عرض شهر رجب</span>
+    <h1 class="name" id="name">متجر الحسنين</h1>
+    <p class="tagline">أجود أنواع البخور الفاخر</p>
+    <div class="cta">
+      <a class="pill solid" href="https://wa.me/966547372799" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>اطلب عبر واتساب</a>
+      <a class="pill ghost" href="#products" id="toProducts">شوف الأصناف</a>
+    </div>
+    <div class="cue" aria-hidden="true"><span>مرّر للأسفل</span><i></i></div>
+  </header>
+
+  <!-- ============ OFFER STORY ============ -->
+  <section class="story" data-smoke>
+    <div class="offer" id="offer">
+      <h2><span class="w" style="--i:0">اشتري</span> <span class="w hl" style="--i:1">٣ تولات</span><br><span class="w" style="--i:2">واحصل</span> <span class="w" style="--i:3">على</span> <span class="w" style="--i:4">هديتك</span> <span class="w" style="--i:5">المجانية!</span></h2>
+      <svg class="giftmini" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="12" y="30" width="40" height="26" rx="3"/><path d="M32 30v26"/>
+          <g class="lid"><rect x="9" y="22" width="46" height="9" rx="2.5"/><path d="M32 22c-6-9-15-8-14-2s10 2 14 2zM32 22c6-9 15-8 14-2s-10 2 14 2"/></g>
+        </g>
+        <circle class="glint" cx="32" cy="16" r="2.2" fill="currentColor"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS ============ -->
+  <section class="sec" id="products" data-smoke>
+    <div class="wrap">
+      <div class="head">
+        <span class="k rv">عرض شهر رجب</span>
+        <h2 class="rv" style="--dl:.12s">أصنافنا</h2>
+        <p class="rv" style="--dl:.26s">بخور فاخر… بأسعار عرض رجب</p>
+      </div>
+      <div class="grid" id="cards"></div>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="sec" id="order" data-smoke>
+    <div class="wrap">
+      <div class="head">
+        <h2 class="rv">احسب طلبك</h2>
+        <p class="rv" style="--dl:.14s">اختر الكمية بالتولة، وأرسل طلبك مباشرة على واتساب</p>
+      </div>
+      <div class="calc rv" id="calc" style="--dl:.25s">
+        <div id="lines"></div>
+        <div class="totalbar"><span>المجموع</span><div><span class="odo" id="odo" aria-live="polite"></span><span class="cur">ريال</span></div></div>
+        <span id="total" hidden></span>
+        <div class="giftzone" id="giftzone">
+          <svg class="giftbox" viewBox="0 0 60 60" aria-hidden="true">
+            <g class="sp" style="--i:0;--tx:-14px;--ty:-22px"><circle cx="30" cy="22" r="2" fill="#c98a5f"/></g>
+            <g class="sp" style="--i:1;--tx:0px;--ty:-28px"><circle cx="30" cy="22" r="1.6" fill="#e8b98f"/></g>
+            <g class="sp" style="--i:2;--tx:14px;--ty:-22px"><circle cx="30" cy="22" r="2" fill="#c98a5f"/></g>
+            <g class="sp" style="--i:3;--tx:-22px;--ty:-8px"><circle cx="30" cy="22" r="1.4" fill="#e8b98f"/></g>
+            <g class="sp" style="--i:4;--tx:22px;--ty:-10px"><circle cx="30" cy="22" r="1.4" fill="#e8b98f"/></g>
+            <rect x="10" y="28" width="40" height="27" rx="3" fill="#f2cfae" stroke="#9a5d38" stroke-width="1.4"/>
+            <rect x="27" y="28" width="6" height="27" fill="#c98a5f"/>
+            <g class="lid"><rect x="7" y="20" width="46" height="9" rx="2.5" fill="#f6dcc2" stroke="#9a5d38" stroke-width="1.4"/><rect x="27" y="20" width="6" height="9" fill="#c98a5f"/><path d="M30 20c-5-8-13-8-12-2.5s8 2.5 12 2.5zM30 20c5-8 13-8 12-2.5s-8 2.5-12 2.5z" fill="none" stroke="#9a5d38" stroke-width="1.4"/></g>
+          </svg>
+          <div id="gift">أضف ٣ تولات أو أكثر لتحصل على هديتك المجانية</div>
+        </div>
+        <button class="pill send" id="send" type="button" disabled><svg><use href="#wa"/></svg>أرسل الطلب عبر واتساب</button>
+        <p class="hint">كل ٣ تولات من نفس الصنف تُحسب بسعر الـ٣ تولات</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="foot" data-smoke>
+  <div class="fname rv">متجر الحسنين</div>
+  <p class="contact rv" style="--dl:.2s">للتواصل والاستفسار</p>
+  <a class="tel" href="https://wa.me/966547372799" target="_blank" rel="noopener" aria-label="0547372799"></a>
+  <a class="pill solid rv" style="--dl:1.2s" href="https://wa.me/966547372799" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>تواصل عبر واتساب</a>
+    <p class="copy">© متجر الحسنين</p>
+</footer>
+
+<div class="stage" id="smokeFx" aria-hidden="true"></div>
+<a class="fab" id="fab" href="https://wa.me/966547372799" target="_blank" rel="noopener" aria-label="واتساب"><svg><use href="#wa"/></svg></a>
+
+<script>
+(function(){
+  'use strict';
+  const AR = d => String(d).replace(/\d/g, x => '٠١٢٣٤٥٦٧٨٩'[x]);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MOBILE = innerWidth < 700;
+  const $ = s => document.querySelector(s);
+  const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+  const smooth = (a,b,v) => { const t = clamp((v-a)/(b-a),0,1); return t*t*(3-2*t); };
+  const easeOut = t => 1 - Math.pow(1-t, 3);
+
+  /* ================= data + calculator (logic unchanged) ================= */
+  const PRODUCTS = [
+    {id:'small', name:'بخور الفراشة الصغير', one:45, three:135},
+    {id:'big',   name:'بخور الفراشة الكبير', one:45, three:135},
+    {id:'prem',  name:'بخور الفراشة المميز', one:50, three:150},
+    {id:'sanfi', name:'بخور الصنفي المميز', one:150, three:null, old:200, special:true}
+  ];
+  const PHONE = '966547372799';
+
+  /* cards */
+  const cards = $('#cards');
+  cards.innerHTML = PRODUCTS.map((p,k) => `
+    <article class="card r${k+1}" data-id="${p.id}">
+      <div class="ci">
+        <span class="idx">${AR('0'+(k+1))}</span>
+        ${p.special ? '<span class="tag">عرض خاص</span>' : ''}
+        <h3 class="st" style="--i:0">${p.name}</h3>
+        <div class="hair"></div>
+        <div class="row st" style="--i:1"><span>التولة</span><b><em class="cnt" data-to="${p.one}">${RM?AR(p.one):'٠'}</em><small>ريال${p.special?' حالياً':''}</small></b></div>
+        ${p.three!=null
+          ? `<div class="row st" style="--i:2"><span>٣ تولات</span><b><em class="cnt" data-to="${p.three}">${RM?AR(p.three):'٠'}</em><small>ريال</small></b></div>`
+          : `<div class="row old st" style="--i:2"><span>السعر السابق</span><b><em>${AR(p.old)}</em><small>ريال</small><i class="strike"></i></b></div>`}
+      </div>
+    </article>`).join('');
+  cards.querySelectorAll('em').forEach(e => e.style.fontStyle = 'normal');
+
+  const qty = {}; PRODUCTS.forEach(p => qty[p.id] = 0);
+  const lines = $('#lines');
+  lines.innerHTML = PRODUCTS.map(p => `
+    <div class="line" data-id="${p.id}">
+      <div class="nm"><b>${p.name}</b><i>${p.three!=null ? 'التولة '+AR(p.one)+' • ٣ تولات '+AR(p.three) : 'التولة '+AR(p.one)+' ريال'}</i></div>
+      <div class="stepper">
+        <button type="button" data-act="inc" aria-label="زيادة">+</button>
+        <output data-q>٠</output>
+        <button type="button" data-act="dec" aria-label="نقص">−</button>
+      </div>
+      <div class="sub" data-sub>٠ ريال</div>
+    </div>`).join('');
+
+  function cost(p, q){
+    if(p.three==null) return q * p.one;
+    return Math.floor(q/3) * p.three + (q%3) * p.one;
+  }
+  function calc(){
+    let total = 0, tolas = 0;
+    PRODUCTS.forEach(p => { total += cost(p, qty[p.id]); tolas += qty[p.id]; });
+    return {total, tolas};
+  }
+
+  /* odometer: one rolling column per digit, transform-only */
+  const odo = $('#odo');
+  let odoLen = 0;
+  function setOdo(n){
+    const s = String(n);
+    if(s.length !== odoLen){
+      odo.innerHTML = s.split('').map(() => '<span class="dg"><span class="col">' + '٠١٢٣٤٥٦٧٨٩'.split('').map(c => '<i>'+c+'</i>').join('') + '</span></span>').join('');
+      odoLen = s.length;
+      odo.offsetWidth; // commit start position so the roll animates
+    }
+    odo.querySelectorAll('.col').forEach((c,i) => { c.style.transform = 'translateY(' + (-1.15*(+s[i])) + 'em)'; });
+    odo.setAttribute('aria-label', AR(n) + ' ريال');
+  }
+
+  let giftWasOn = false;
+  function render(){
+    PRODUCTS.forEach(p => {
+      const row = lines.querySelector(`[data-id="${p.id}"]`);
+      row.querySelector('[data-q]').textContent = AR(qty[p.id]);
+      const s = row.querySelector('[data-sub]');
+      s.textContent = AR(cost(p, qty[p.id])) + ' ريال';
+      s.classList.toggle('on', qty[p.id] > 0);
+    });
+    const {total, tolas} = calc();
+    $('#total').textContent = AR(total);
+    setOdo(total);
+    const g = $('#gift'), gz = $('#giftzone');
+    const on = tolas >= 3;
+    g.classList.toggle('on', on);
+    gz.classList.toggle('open', on);
+    g.textContent = on ? '🎁 هدية مجانية' : 'أضف ٣ تولات أو أكثر لتحصل على هديتك المجانية';
+    if(on && !giftWasOn){ const r = gz.getBoundingClientRect(); Smoke.burst(r.left + r.width - 46, r.top + r.height/2); Smoke.burst(r.left + r.width - 30, r.top + r.height/2 - 6); }
+    giftWasOn = on;
+    $('#send').disabled = tolas === 0;
+  }
+  lines.addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if(!b) return;
+    const row = b.closest('.line'), id = row.dataset.id;
+    const inc = b.dataset.act === 'inc';
+    const before = qty[id];
+    qty[id] = Math.max(0, Math.min(99, qty[id] + (inc ? 1 : -1)));
+    render();
+    if(qty[id] !== before){
+      const o = row.querySelector('[data-q]'); o.classList.remove('bump'); void o.offsetWidth; o.classList.add('bump');
+      if(inc){ const r = b.getBoundingClientRect(); Smoke.burst(r.left + r.width/2, r.top + r.height/2, 9, 'puff'); }
+    }
+  });
+  function buildMessage(){
+    const {total, tolas} = calc();
+    const L = ['السلام عليكم، أرغب بطلب من متجر الحسنين:',''];
+    PRODUCTS.forEach(p => { if(qty[p.id] > 0) L.push('• ' + p.name + ' — ' + AR(qty[p.id]) + ' تولات = ' + AR(cost(p, qty[p.id])) + ' ريال'); });
+    L.push('', 'المجموع: ' + AR(total) + ' ريال');
+    if(tolas >= 3) L.push('هدية مجانية (٣ تولات فأكثر)');
+    return L.join('\n');
+  }
+  $('#send').addEventListener('click', () => {
+    window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(buildMessage()), '_blank', 'noopener');
+  });
+
+  /* footer phone: one span per digit for a staggered reveal */
+  const tel = $('footer .tel');
+  tel.innerHTML = '0547372799'.split('').map((c,i) => '<span style="--i:'+i+'">'+c+'</span>').join('');
+
+  /* ================= page smoke: photographic wisps drifting across the page =================
+     Same mechanism as the petals on the Fatima page: a fixed layer, random entry points,
+     an initial burst, more on scroll (throttled) and a slow idle top-up. Every wisp exists
+     twice: a cream copy in #smokeL (shown on mocha) and a taupe copy in #smokeD (shown on ivory). */
+  const Smoke = (function(){
+    const L = $('#smokeL'), Dk = $('#smokeD'), FX = $('#smokeFx');
+    const ASP = {wisp:360/1240, wispTop:380/660, wispLow:290/720, veilWide:1030/640};
+    const NAMES = ['wisp','wispTop','wispLow','wisp'];
+    const CAP = MOBILE ? 4 : 7;
+    let live = 0, dNow = 1;
+    function img(layer, name, suf, w, h){
+      const el = document.createElement('img'); el.src = 'smoke/' + name + '-' + suf + '.webp'; el.alt = ''; el.className = 'swp';
+      el.style.width = w + 'px'; el.style.height = h + 'px'; layer.appendChild(el); return el;
+    }
+    function drift(initial){
+      if(RM || live >= CAP) return;
+      live++;
+      const W = innerWidth, H = innerHeight;
+      const name = NAMES[Math.random()*NAMES.length|0];
+      const w = (MOBILE ? 110 : 150) + Math.random()*(MOBILE ? 80 : 130), h = w/ASP[name];
+      const x0 = -w*.35 + Math.random()*(W - w*.3), dx = (Math.random()-.5)*W*.45;
+      const fl = Math.random() < .5 ? -1 : 1, rot = (Math.random()-.5)*14, sk = 3 + Math.random()*4;
+      const dur = 24000 + Math.random()*12000;
+      const kf = (peak) => [
+        {transform:`translate(${x0}px,${H+30}px) rotate(${rot}deg) scale(${fl*.86},.86) skewX(${-sk}deg)`, opacity:0},
+        {transform:`translate(${x0+dx*.3}px,${H*.6-h*.3}px) rotate(${rot*.4}deg) scale(${fl*.96},1) skewX(${sk}deg)`, opacity:peak, offset:.3},
+        {transform:`translate(${x0+dx*.66}px,${H*.25-h*.62}px) rotate(${-rot*.3}deg) scale(${fl*1.06},1.08) skewX(${-sk*.6}deg)`, opacity:peak*.7, offset:.66},
+        {transform:`translate(${x0+dx}px,${-h-30}px) rotate(${-rot*.6}deg) scale(${fl*1.14},1.14) skewX(${sk*.4}deg)`, opacity:0}];
+      const a = img(L, name, 'l', w, h).animate(kf(.5), {duration:dur, fill:'forwards'});
+      const b = img(Dk, name, 'd', w, h).animate(kf(.34), {duration:dur, fill:'forwards'});
+      if(initial){ const t = Math.random()*dur*.55; a.currentTime = t; b.currentTime = t; }
+      a.onfinish = () => { a.effect.target.remove(); live--; };
+      b.onfinish = () => b.effect.target.remove();
+    }
+    // a soft photographic puff (calculator +, card tap, gift). Lives above the content.
+    function burst(x, y){
+      if(RM) return;
+      const w = 64 + Math.random()*26, h = w/ASP.wispTop, suf = dNow > .5 ? 'l' : 'd';
+      const el = img(FX, 'wispTop', suf, w, h);
+      const fl = Math.random() < .5 ? -1 : 1, r = (Math.random()-.5)*30;
+      el.animate([
+        {transform:`translate(${x-w/2}px,${y-h*.8}px) rotate(${r}deg) scale(${fl*.45},.45)`, opacity:0},
+        {transform:`translate(${x-w/2}px,${y-h*.95}px) rotate(${r*.6}deg) scale(${fl*.8},.8)`, opacity:suf==='l'?.75:.55, offset:.25},
+        {transform:`translate(${x-w/2+(Math.random()-.5)*30}px,${y-h*1.25}px) rotate(${r*.2}deg) scale(${fl*1.1},1.1) skewX(6deg)`, opacity:0}
+      ], {duration:1700, easing:'cubic-bezier(.2,.7,.2,1)', fill:'forwards'}).onfinish = () => el.remove();
+    }
+    // a faint veil that the product card lifts out of
+    function lift(r){
+      if(RM) return;
+      const w = r.width*1.25, h = w/ASP.veilWide;
+      const el = img(Dk, 'veilWide', 'd', w, h);
+      el.animate([
+        {transform:`translate(${r.left - r.width*.12}px,${r.bottom - h*.7}px) scale(.9)`, opacity:0},
+        {transform:`translate(${r.left - r.width*.12}px,${r.bottom - h*.85}px) scale(1)`, opacity:.42, offset:.3},
+        {transform:`translate(${r.left - r.width*.12}px,${r.bottom - h*1.15}px) scale(1.12) skewX(-4deg)`, opacity:0}
+      ], {duration:2600, easing:'ease-out', fill:'forwards'}).onfinish = () => el.remove();
+    }
+    function start(){
+      if(RM) return;
+      for(let i=0;i<CAP;i++) setTimeout(() => drift(true), 200 + i*350);
+      setInterval(() => { if(!document.hidden) drift(false); }, 3200);
+      let last = 0;
+      addEventListener('scroll', () => { const t = Date.now(); if(t - last < 900) return; last = t; drift(false); }, {passive:true});
+    }
+    return {drift, burst, lift, start, setD:d => dNow = d, spawn(){}};
+  })();
+  window.__smoke = Smoke;
+
+  /* ================= hero: the name as an invisible solid revealed by smoke =================
+     The name is rasterised (same font) into a low-res obstacle mask -> signed distance field + gradient.
+     Thin smoke streaks are advected by a divergence-free (curl) noise field plus a gentle drift; near the
+     letters their velocity loses the component pointing into the glyph (they slide along it) and slows
+     down, so smoke piles up on the edges. Where it touches, it leaves a slowly fading "touch" map that
+     unmasks a soft rim + faint fill of the letters. */
+  const Sim = (function(){
+    const hero = $('#hero'), nameEl = $('#name'), cvT = $('#heroSmoke'), cvR = $('#heroRim');
+    const cvF = $('#heroSmokeF'), ctxB = cvT.getContext('2d'), ctx = cvF.getContext('2d'), rctxV = cvR.getContext('2d');
+    const gmask = document.createElement('canvas'), gmx = gmask.getContext('2d');
+    const touch = document.createElement('canvas'), tctx = touch.getContext('2d');
+    const rim = document.createElement('canvas'), rimx = rim.getContext('2d');
+    const tmp = document.createElement('canvas'), tmpx = tmp.getContext('2d');
+    const S = MOBILE ? .6 : .5, CELL = 3, BAND = 22;
+    const N = MOBILE ? 120 : 210;
+    const SF = MOBILE ? 1 : .8;   // the near layer keeps its fine silky detail at full resolution
+    let NB = null, built = false, W = 0, H = 0, gw = 0, gh = 0, sdf = null, gX = null, gY = null, parts = [], ok = false, t = 0, floor = 0, floorTarget = 0, visible = true;
+    const TEXT = 'متجر الحسنين';
+    function chamfer(seed){ // seed: 0 where source, Infinity elsewhere
+      const d = seed, a = 1, b = 1.4142;
+      for(let y=0;y<gh;y++) for(let x=0;x<gw;x++){ const i=y*gw+x; let v=d[i]; if(v===0) continue;
+        if(x>0) v=Math.min(v,d[i-1]+a); if(y>0){ v=Math.min(v,d[i-gw]+a); if(x>0) v=Math.min(v,d[i-gw-1]+b); if(x<gw-1) v=Math.min(v,d[i-gw+1]+b);} d[i]=v; }
+      for(let y=gh-1;y>=0;y--) for(let x=gw-1;x>=0;x--){ const i=y*gw+x; let v=d[i]; if(v===0) continue;
+        if(x<gw-1) v=Math.min(v,d[i+1]+a); if(y<gh-1){ v=Math.min(v,d[i+gw]+a); if(x<gw-1) v=Math.min(v,d[i+gw+1]+b); if(x>0) v=Math.min(v,d[i+gw-1]+b);} d[i]=v; }
+      return d;
+    }
+    function fitName(){
+      nameEl.style.fontSize = '';
+      const fs = parseFloat(getComputedStyle(nameEl).fontSize), c = document.createElement('canvas').getContext('2d');
+      c.font = '700 ' + fs + 'px "Aref Ruqaa"'; c.direction = 'rtl';
+      const m = c.measureText(TEXT), w = Math.max(m.width, (m.actualBoundingBoxLeft||0) + (m.actualBoundingBoxRight||0));
+      const max = .86*hero.clientWidth; if(w > max) nameEl.style.fontSize = (fs*max/w).toFixed(1) + 'px';
+    }
+    function textGeom(){
+      const hr = hero.getBoundingClientRect(), nr = nameEl.getBoundingClientRect(), fs = parseFloat(getComputedStyle(nameEl).fontSize);
+      return {cx: nr.left - hr.left + nr.width/2, cy: nr.top - hr.top + nr.height/2, fs};
+    }
+    function drawText(c, k, g, mode){
+      c.save(); c.scale(k, k);
+      c.font = '700 ' + g.fs + 'px "Aref Ruqaa"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.direction = 'rtl';
+      if(mode === 'mask'){ c.fillStyle = '#fff'; c.fillText(TEXT, g.cx, g.cy); }
+      else if(mode === 'cut'){ c.fillStyle = 'rgba(0,0,0,.8)'; c.shadowColor = '#000'; c.shadowBlur = 7*k; c.fillText(TEXT, g.cx, g.cy); }
+      else {
+        // a faint warm haze where smoke brushed the strokes; the letter itself stays darker (negative space)
+        c.shadowColor = 'rgba(246,222,196,.9)'; c.shadowBlur = 14*k; c.fillStyle = 'rgba(246,224,200,.5)';
+        c.fillText(TEXT, g.cx, g.cy); c.shadowBlur = 24*k; c.fillText(TEXT, g.cx, g.cy);
+        c.shadowBlur = 0; c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.92)'; c.fillText(TEXT, g.cx, g.cy);
+        c.globalCompositeOperation = 'source-over';
+      }
+      c.restore();
+    }
+    function build(){
+      W = hero.clientWidth; H = hero.clientHeight;
+      fitName();
+      [cvT, cvR, touch, rim, tmp, gmask].forEach(c => { c.width = Math.ceil(W*S); c.height = Math.ceil(H*S); });
+      cvF.width = Math.ceil(W*SF); cvF.height = Math.ceil(H*SF);
+      const g = textGeom(); NB = g;
+      { const mc2 = document.createElement('canvas').getContext('2d'); mc2.font = '700 ' + g.fs + 'px "Aref Ruqaa"'; NB.hw = mc2.measureText(TEXT).width/2; }
+      gw = Math.ceil(W/CELL); gh = Math.ceil(H/CELL);
+      const m = document.createElement('canvas'); m.width = gw; m.height = gh; const mc = m.getContext('2d');
+      drawText(mc, 1/CELL, g, 'mask');
+      const px = mc.getImageData(0,0,gw,gh).data;
+      const out = new Float32Array(gw*gh), inn = new Float32Array(gw*gh);
+      for(let i=0;i<gw*gh;i++){ const inside = px[i*4+3] > 110; out[i] = inside ? 0 : Infinity; inn[i] = inside ? Infinity : 0; }
+      chamfer(out); chamfer(inn);
+      sdf = new Float32Array(gw*gh);
+      for(let i=0;i<gw*gh;i++) sdf[i] = (out[i] > 0 ? out[i] : -inn[i]) * CELL;
+      gX = new Float32Array(gw*gh); gY = new Float32Array(gw*gh);
+      for(let y=1;y<gh-1;y++) for(let x=1;x<gw-1;x++){ const i=y*gw+x; let ax = sdf[i+1]-sdf[i-1], ay = sdf[i+gw]-sdf[i-gw]; const l = Math.hypot(ax,ay) || 1; gX[i]=ax/l; gY[i]=ay/l; }
+      rimx.clearRect(0,0,rim.width,rim.height); drawText(rimx, S, g, 'rim');
+      gmx.clearRect(0,0,gmask.width,gmask.height); drawText(gmx, S, g, 'cut');
+      if(!parts.length) for(let i=0;i<N;i++) parts.push(seed({}, true));
+      ok = true;
+      if(!built){ built = true; for(let i=0;i<120;i++) step(1, false); }
+    }
+    // smoke = many soft sprites cut from the real smoke photos (atlas: 8 veil patches + 4 wisp segments),
+    // drifting along the curl field, turned and stretched along their motion, cut away where the letters are.
+    const atlas = new Image(); atlas.src = 'smoke/atlas.png';
+    const ACW = 160, ACH = 224;
+    function seed(p, anywhere){
+      const r = Math.random();
+      if(anywhere){ p.x = Math.random()*W; p.y = Math.random()*H; }
+      else if(NB && r < .5){ p.x = NB.cx + (Math.random()*2-1)*NB.hw*1.05; p.y = NB.cy + NB.fs*(.45 + Math.random()*.9); p.sc *= 1; p.feed = 1; }
+      else if(r < .78){ p.x = W*Math.random(); p.y = H + 60; }
+      else if(r < .89){ p.x = W + 50; p.y = H*(.3 + Math.random()*.65); }
+      else { p.x = -50; p.y = H*(.3 + Math.random()*.65); }
+      p.life = anywhere ? Math.random()*300 : 0; p.max = 380 + Math.random()*380; p.k = Math.random();
+      p.cell = Math.random() < .62 ? (Math.random()*8|0) : 8 + (Math.random()*4|0);
+      p.layer = Math.random() < .42 ? 0 : 1;                       // 0 = deep, very blurred; 1 = near, fine detail
+      p.sc = (p.layer ? .55 + Math.random()*.55 : 1.0 + Math.random()*.9) * (MOBILE ? .85 : 1.1);
+      p.a = p.layer ? .16 + Math.random()*.12 : .2 + Math.random()*.14;
+      p.ang = (Math.random()-.5)*.6; p.spin = (Math.random()-.5)*.004; p.spread = 0; p.vx = 0; p.vy = -1;
+      return p;
+    }
+    function sample(x, y){ const gx = x/CELL|0, gy = y/CELL|0; if(gx<1||gy<1||gx>=gw-1||gy>=gh-1) return 999; return gy*gw+gx; }
+    function flow(x, y, tt, o){ // curl of a moving stream function -> swirling, divergence-free field
+      const a = x*.008, b = y*.007;
+      const dpdy = -Math.sin(a + tt*.6)*Math.sin(b - tt*.4)*.007*150 + Math.cos((x+y)*.005 + tt*.3)*.005*110;
+      const dpdx =  Math.cos(a + tt*.6)*Math.cos(b - tt*.4)*.008*150 + Math.cos((x+y)*.005 + tt*.3)*.005*110;
+      o.vx = (dpdy*1.2 - .15)*.75; o.vy = (-dpdx*1.2 - 1.05)*.75;
+      return o;
+    }
+    const v = {vx:0, vy:0};
+    function drawSprite(c, p, env, S){
+      const sp = Math.hypot(p.vx, p.vy), ang = Math.atan2(p.vy, p.vx) + Math.PI/2 + p.ang;
+      const st = 1 + Math.min(1.4, sp)*.28, k = p.sc*S*(1 + (p.spread||0)*.45), ca = Math.cos(ang), sa = Math.sin(ang);
+      c.globalAlpha = env*p.a*(1 - (p.spread||0)*.35);
+      c.setTransform(ca*k, sa*k, -sa*k*st, ca*k*st, p.x*S, p.y*S);
+      const cx = (p.cell%6)*ACW, cy = (p.cell/6|0)*ACH;
+      c.drawImage(atlas, cx, cy, ACW, ACH, -ACW/2, -ACH/2, ACW, ACH);
+    }
+    function step(dt, drawIt){
+      t += .0105*dt;
+      if(drawIt){ tctx.globalCompositeOperation = 'destination-out'; tctx.fillStyle = 'rgba(0,0,0,.008)'; tctx.fillRect(0,0,touch.width,touch.height); }
+      const dots = new Path2D();
+      for(let i=0;i<parts.length;i++){
+        const p = parts[i];
+        p.life += dt;
+        if(p.life > p.max || p.x < -160 || p.x > W + 160 || p.y < -200 || p.y > H + 200){ seed(p, false); continue; }
+        flow(p.x, p.y, t + p.k*.8, v);
+        let vx = v.vx, vy = v.vy;
+        const idx = sample(p.x, p.y);
+        if(idx !== 999){
+          const d = sdf[idx];
+          if(d < BAND){
+            // soft field, no wall: within ~18px the smoke slows, spreads and splits around the strokes,
+            // sheds small eddies (tangential wobble + spin) and a few wisps leak across thin strokes and fade.
+            const nx = gX[idx], ny = gY[idx], vn = vx*nx + vy*ny;
+            const q = 1 - Math.max(0, d)/BAND, w = q*q*(3 - 2*q);
+            if(vn < 0) { const leak = p.k < .22 ? .45 : 1; vx -= vn*nx*w*leak; vy -= vn*ny*w*leak; }
+            const slow = 1 - .5*w; vx *= slow; vy *= slow;
+            const sh = Math.sin(t*5 + p.k*40 + p.y*.05)*w*.9;           // vortex shedding along the stroke
+            vx += -ny*sh; vy += nx*sh;
+            p.spin += (Math.random() - .5)*.0016*w*dt; p.spread = Math.min(1, (p.spread||0) + .012*w*dt);
+            if(d < -2 && p.k >= .22){ p.x -= nx*(d + 2)*.15; p.y -= ny*(d + 2)*.15; }   // gently eased out, never snapped
+            if(d < 0) p.life += 3*dt*(-d/8);                              // what crosses a stroke thins out fast
+            if(d < 12 && drawIt){ dots.moveTo(p.x*S + 12*S, p.y*S); dots.arc(p.x*S, p.y*S, 12*S, 0, 6.283); }
+          }
+        }
+        p.vx += (vx - p.vx)*.06*dt; p.vy += (vy - p.vy)*.06*dt;
+        p.x += p.vx*dt; p.y += p.vy*dt; p.ang += p.spin*dt; p.spin *= Math.pow(.995, dt);
+      }
+      if(!drawIt || !atlas.complete) return;
+      ctxB.setTransform(1,0,0,1,0,0); ctxB.globalCompositeOperation = 'source-over'; ctxB.clearRect(0,0,cvT.width,cvT.height);
+      ctx.setTransform(1,0,0,1,0,0);  ctx.globalCompositeOperation = 'source-over';  ctx.clearRect(0,0,cvF.width,cvF.height);
+      for(let i=0;i<parts.length;i++){
+        const p = parts[i], k = p.life/p.max, env = k < .2 ? k/.2 : 1 - Math.pow((k-.2)/.8, 1.6);
+        drawSprite(p.layer ? ctx : ctxB, p, Math.max(0, env)*.82, p.layer ? SF : S);
+      }
+      [ctxB, ctx].forEach(c => { c.setTransform(1,0,0,1,0,0); c.globalAlpha = 1; c.globalCompositeOperation = 'destination-out'; c.drawImage(gmask, 0, 0, c.canvas.width, c.canvas.height); });
+      tctx.globalCompositeOperation = 'source-over'; tctx.fillStyle = 'rgba(255,255,255,.16)'; tctx.fill(dots);
+      tmpx.globalCompositeOperation = 'source-over'; tmpx.clearRect(0,0,tmp.width,tmp.height); tmpx.drawImage(touch, 0, 0);
+      tmpx.globalCompositeOperation = 'source-in'; tmpx.drawImage(rim, 0, 0);
+      rctxV.clearRect(0,0,cvR.width,cvR.height);
+      floor += (floorTarget - floor)*.02*dt;
+      if(floor > .005){ rctxV.globalAlpha = floor; rctxV.drawImage(rim, 0, 0); }
+      rctxV.globalAlpha = 1; rctxV.drawImage(tmp, 0, 0);
+    }
+    let last = 0;
+    function loop(now){
+      const dt = Math.min(2.5, (now - last)/16.67 || 1); last = now;
+      if(ok && visible) step(dt, true);
+      requestAnimationFrame(loop);
+    }
+    async function start(){
+      if(document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, {once:true}));
+      try{ await document.fonts.ready; await document.fonts.load('700 100px "Aref Ruqaa"', 'متجر'); }catch(e){}
+      build();
+      document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => build());
+      addEventListener('resize', () => { const w = hero.clientWidth; if(Math.abs(w - W) > 2) build(); });
+      new IntersectionObserver(es => es.forEach(e => visible = e.isIntersecting)).observe(hero);
+      if(RM){
+        for(let i=0;i<240;i++) step(1, i > 200);  // a still frame: settled smoke + the revealed name
+        floorTarget = floor = .75; step(0, true); return;
+      }
+      setTimeout(() => floorTarget = .75, 2200);     // after a few seconds the name always stays legible
+      requestAnimationFrame(loop);
+    }
+    return {start, skip(){ floorTarget = Math.max(floorTarget, .75); }, count:()=>parts.length};
+  })();
+  window.__sim = Sim;
+
+  /* ================= oud chips with depth ================= */
+  const chips = [];
+  (function(){
+    const back = $('#chipsBack'), front = $('#chipsFront');
+    const n = MOBILE ? 7 : 11;
+    const shapes = ['chip1','chip2','chip3'];
+    let seed = 11; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+    for(let i=0;i<n;i++){
+      const nearC = i === 0 || i === 4;           // two blurred foreground chips at the edges
+      const depth = nearC ? 1.35 : .25 + rnd()*.75;
+      const size = nearC ? 46 + rnd()*20 : 16 + depth*34;
+      const el = document.createElement('div');
+      el.className = 'chip ' + (nearC ? 'near' : depth < .55 ? 'far' : '');
+      el.style.width = size + 'px'; el.style.height = size*.62 + 'px';
+      const side = i % 2 ? 1 : 0;
+      const xPct = nearC ? (side ? 95 : -4) : side ? 70 + rnd()*26 : 2 + rnd()*24;
+      el.innerHTML = '<svg viewBox="0 0 100 60" style="--fd:' + (7+rnd()*6).toFixed(1) + 's;--r0:' + Math.round(rnd()*360) + 'deg"><use href="#' + shapes[i%3] + '"/></svg>';
+      (nearC ? front : back).appendChild(el);
+      chips.push({el, depth, xPct, y0: rnd(), size});
+    }
+  })();
+  function placeChips(sy){
+    const W = innerWidth, H = innerHeight, span = H + 240;
+    for(const c of chips){
+      let y = (c.y0*span - sy*c.depth*.6) % span; if(y < 0) y += span;
+      c.el.style.transform = 'translate3d(' + (c.xPct/100*W - c.size/2) + 'px,' + (y - 120) + 'px,0)';
+    }
+  }
+
+  /* ================= scroll-driven stage ================= */
+  const bgDark = $('#bgDark'), offer = $('#offer'), hero = $('#hero'), foot = $('#foot');
+  let footTop = 0;
+  function measure(){
+    footTop = foot.getBoundingClientRect().top + scrollY;
+  }
+  measure(); addEventListener('resize', measure); addEventListener('load', measure);
+  document.fonts && document.fonts.ready.then(measure);
+  new ResizeObserver(measure).observe(document.body);
+
+  let lastSY = scrollY, lastD = -1, t0 = performance.now(), lastT = t0;
+  const smL = $('#smokeL'), smD = $('#smokeD');
+  function frame(now){
+    const dt = Math.min(3, (now - lastT)/16.67); lastT = now;
+    const sy = scrollY, H = innerHeight, W = innerWidth;
+    // background: mocha at the top and at the footer, ivory paper in between
+    const d1 = 1 - smooth(.3*H, 1.15*H, sy);
+    const d2 = smooth(footTop - .95*H, footTop - .3*H, sy);
+    const d = Math.max(d1, d2);
+    if(Math.abs(d - lastD) > .003){ bgDark.style.opacity = d.toFixed(3); offer.style.setProperty('--d', d.toFixed(3)); lastD = d; }
+    if(!RM) placeChips(sy);
+    Smoke.setD(d);
+    const heroFade = smooth(.3*H, .85*H, sy);
+    const lo = (d*heroFade).toFixed(3), dko = (1-d).toFixed(3);
+    if(smL.style.opacity !== lo) smL.style.opacity = lo;
+    if(smD.style.opacity !== dko) smD.style.opacity = dko;
+    lastSY = sy;
+    requestAnimationFrame(frame);
+  }
+
+  /* ================= intro timeline ================= */
+  let introOn = !RM;
+  const STEPS = [[1700,'p3'],[2100,'p4'],[2600,'p5']], INTRO_END = 3300;
+  let timers = [];
+  function finishIntro(){
+    timers.forEach(clearTimeout); timers = [];
+    hero.classList.add('p1','p3','p4','p5','done');
+    introOn = false; Sim.skip();
+    $('#fab').classList.add('show');
+  }
+  if(RM){ finishIntro(); }
+  else {
+    STEPS.forEach(([t,c]) => timers.push(setTimeout(() => hero.classList.add(c), t)));
+    timers.push(setTimeout(() => { introOn = false; hero.classList.add('done'); $('#fab').classList.add('show'); }, INTRO_END));
+    $('#skip').addEventListener('click', e => { e.stopPropagation(); finishIntro(); });
+    hero.addEventListener('pointerdown', e => { if(introOn && !e.target.closest('a')) finishIntro(); });
+    addEventListener('scroll', () => { if(introOn && scrollY > 40) finishIntro(); }, {passive:true});
+  }
+
+  /* ================= reveals ================= */
+  function countUp(el, to, dur, delay){
+    if(RM){ el.textContent = AR(to); return; }
+    setTimeout(() => {
+      const s = performance.now();
+      (function tick(){
+        const k = Math.min(1, (performance.now()-s)/dur);
+        el.textContent = AR(Math.round(to*easeOut(k)));
+        if(k < 1) requestAnimationFrame(tick);
+      })();
+    }, delay);
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target; el.classList.add('in'); io.unobserve(el);
+    if(el.classList.contains('card')){
+      const r = el.getBoundingClientRect();
+      Smoke.lift(r);
+      const special = el.classList.contains('r4');
+      el.querySelectorAll('.cnt').forEach((c,i) => countUp(c, +c.dataset.to, 1100, special ? 1650 : 650 + i*180));
+    }
+  }), {threshold: .18, rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.card,#offer,#foot').forEach(el => io.observe(el));
+
+  /* card micro-interactions: tilt toward the pointer, soft light, puff on tap */
+  document.querySelectorAll('.card').forEach(card => {
+    const ci = card.querySelector('.ci');
+    card.addEventListener('pointermove', e => {
+      if(RM) return;
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left)/r.width, y = (e.clientY - r.top)/r.height;
+      ci.style.transform = 'rotateX(' + ((.5-y)*9).toFixed(2) + 'deg) rotateY(' + ((x-.5)*11).toFixed(2) + 'deg) translateZ(0) translateY(-6px)';
+      ci.style.setProperty('--mx', (x*100).toFixed(1)+'%'); ci.style.setProperty('--my', (y*100).toFixed(1)+'%');
+    });
+    card.addEventListener('pointerleave', () => { ci.style.transform = ''; card.classList.remove('touch'); });
+    card.addEventListener('pointerdown', e => {
+      card.classList.add('touch');
+      Smoke.burst(e.clientX, e.clientY, 7, 'puff');
+      if(e.pointerType !== 'mouse') setTimeout(() => { ci.style.transform = ''; card.classList.remove('touch'); }, 650);
+    });
+  });
+
+  render();
+  window.__alh = {calc, buildMessage, qty};
+  requestAnimationFrame(frame);
+  Smoke.start(); Sim.start();
+})();
+</script>
+</body>
+</html>
