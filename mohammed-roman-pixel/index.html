@@ -33,6 +33,16 @@
     font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
     font-size:1.125rem;line-height:1.9;
     background:
+      /* violet space sky melting down from the top into the calm light page */
+      radial-gradient(1100px 520px at 50% -12%, rgba(167,139,250,.38), transparent 65%),
+      radial-gradient(760px 420px at 88% 2%, rgba(201,123,134,.28), transparent 62%),
+      linear-gradient(180deg,
+        #1c0f33 0,
+        #2c1a52 16svh,
+        #4a2f7d 34svh,
+        rgba(122,90,168,.72) 52svh,
+        rgba(196,164,205,.34) 70svh,
+        rgba(250,244,240,0) 92svh),
       radial-gradient(900px 600px at 85% -5%, rgba(243,221,217,.75), transparent 60%),
       radial-gradient(800px 560px at 8% 30%, rgba(238,228,216,.55), transparent 60%),
       radial-gradient(900px 700px at 90% 85%, rgba(243,221,217,.5), transparent 60%),
@@ -58,14 +68,20 @@
   /* ---------- hero ---------- */
   .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;padding:72px 22px 64px}
-  .eyebrow{display:flex;align-items:center;gap:16px;color:var(--rose-deep);font-size:1rem;font-weight:500}
-  .eyebrow::before,.eyebrow::after{content:"";width:44px;height:1px;background:var(--rose)}
+  .eyebrow{display:flex;align-items:center;gap:16px;color:#dccdf7;font-size:1rem;font-weight:500;
+    text-shadow:0 1px 14px rgba(28,15,51,.55)}
+  .eyebrow::before,.eyebrow::after{content:"";width:44px;height:1px;
+    background:linear-gradient(90deg,transparent,#c4a8ec,transparent)}
   h1{font-family:"Aref Ruqaa",serif;font-weight:700;
-    font-size:clamp(3.4rem,11vw,6.4rem);line-height:1.55;margin:6px 0 0;color:var(--ink)}
-  h1 .rose{color:var(--rose-deep)}
-  .hero-sub{color:var(--muted);max-width:620px;margin:14px auto 40px;font-size:1.15rem}
+    font-size:clamp(3.4rem,11vw,6.4rem);line-height:1.55;margin:6px 0 0;color:#fdf7ef;
+    text-shadow:0 2px 34px rgba(28,15,51,.5)}
+  h1 .rose{color:#f2b3c1}
+  .hero-sub{color:rgba(244,238,255,.92);max-width:620px;margin:14px auto 40px;font-size:1.15rem;
+    text-shadow:0 1px 16px rgba(28,15,51,.6)}
   .hero-frame{position:relative;width:min(920px,100%);border-radius:28px;overflow:hidden;
-    border:1px solid var(--line);box-shadow:var(--shadow);background:#1a1626}
+    border:1px solid rgba(220,205,247,.5);
+    box-shadow:0 30px 80px -30px rgba(74,47,125,.65),0 0 70px -18px rgba(167,139,250,.55);
+    background:#1a1626}
   .hero-frame .zoom-slow{position:relative;animation:slowzoom 36s ease-in-out infinite alternate;transform-origin:22.57% 36.78%}
   @keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.14)}}
   .hero-frame img{width:100%;aspect-ratio:45680/28406;object-fit:cover}
@@ -390,14 +406,15 @@
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 
-  /* soft drifting dust, like falling petals */
+  /* violet-sky stars, a few slow meteors, and soft drifting dust */
   var cv = document.getElementById('dust');
   if (cv && !reduced) {
-    var ctx = cv.getContext('2d'), motes = [], W, H;
+    var ctx = cv.getContext('2d'), motes = [], stars = [], meteors = [], W, H;
     var colors = ['201,123,134','200,161,101','93,103,110'];
+    var nextMeteor = performance.now() + 1400;
     function size(){
       W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
-      motes = [];
+      motes = []; stars = [];
       var n = Math.min(42, Math.floor(W*H/42000));
       for (var i=0;i<n;i++) motes.push({
         x:Math.random()*W, y:Math.random()*H,
@@ -408,13 +425,82 @@
         c:colors[i%colors.length],
         a:.14+Math.random()*.26
       });
+      /* stars live in the violet sky at the top of the page */
+      var sn = Math.min(150, Math.floor(W*H/9000));
+      for (var j=0;j<sn;j++) stars.push({
+        x:Math.random()*W,
+        y:Math.pow(Math.random(),1.35)*H*.82,
+        r:.6+Math.random()*1.5,
+        ph:Math.random()*Math.PI*2,
+        sp:.4+Math.random()*1.1,
+        warm:Math.random()<.22
+      });
+    }
+    function spawnMeteor(now){
+      var dir = Math.random()<.5 ? 1 : -1;
+      var speed = 5.2 + Math.random()*2.6;               /* px per frame-ish, scaled below */
+      var ang = (24 + Math.random()*14) * Math.PI/180;   /* gentle diagonal */
+      meteors.push({
+        x: dir>0 ? Math.random()*W*.55 : W*.45 + Math.random()*W*.55,
+        y: Math.random()*H*.38,
+        vx: Math.cos(ang)*speed*dir,
+        vy: Math.sin(ang)*speed,
+        len: 130 + Math.random()*110,
+        born: now,
+        life: 1150 + Math.random()*450
+      });
+      nextMeteor = now + 3800 + Math.random()*4600;      /* few and far between */
     }
     size(); window.addEventListener('resize', size);
+    var last = performance.now();
     (function tick(t){
+      var dt = Math.min(50, t - last); last = t;
+      var step = dt/16.7;
       ctx.clearRect(0,0,W,H);
+
+      /* stars fade away as you scroll past the violet sky */
+      var sky = Math.max(0, 1 - window.scrollY/(H*.92));
+      if (sky > 0) stars.forEach(function(s){
+        var tw = .55 + .45*Math.sin(t*.001*s.sp + s.ph);
+        ctx.globalAlpha = sky * tw * .9;
+        ctx.fillStyle = s.warm ? '#ffe9d2' : '#efe8ff';
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+        ctx.fill();
+      });
+
+      /* an occasional meteor streaking across, wherever you are on the page */
+      if (t >= nextMeteor && meteors.length < 2) spawnMeteor(t);
+      meteors = meteors.filter(function(m){ return t - m.born < m.life; });
+      meteors.forEach(function(m){
+        m.x += m.vx*step; m.y += m.vy*step;
+        var p = (t - m.born)/m.life;
+        var fade = Math.sin(Math.min(1,p)*Math.PI);      /* ease in, ease out */
+        var mag = Math.hypot(m.vx, m.vy);
+        var tx = m.x - m.vx/mag*m.len, ty = m.y - m.vy/mag*m.len;
+        var grad = ctx.createLinearGradient(tx, ty, m.x, m.y);
+        grad.addColorStop(0, 'rgba(167,139,250,0)');
+        grad.addColorStop(.65, 'rgba(167,139,250,' + (.55*fade) + ')');
+        grad.addColorStop(1, 'rgba(255,250,255,' + (.95*fade) + ')');
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(tx, ty);
+        ctx.lineTo(m.x, m.y);
+        ctx.stroke();
+        ctx.globalAlpha = .9*fade;
+        ctx.fillStyle = '#fffaf2';
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, 2.4, 0, Math.PI*2);
+        ctx.fill();
+      });
+
+      /* the original soft petal dust, drifting over the whole page */
       motes.forEach(function(m){
-        m.y += m.vy;
-        m.sway += .008*m.ss;
+        m.y += m.vy*step;
+        m.sway += .008*m.ss*step;
         if (m.y > H+8) { m.y = -8; m.x = Math.random()*W; }
         var x = m.x + Math.sin(m.sway)*16;
         ctx.globalAlpha = m.a * (0.7 + 0.3*Math.sin(t*.001*m.ss + m.sway));
@@ -425,7 +511,7 @@
       });
       ctx.globalAlpha = 1;
       requestAnimationFrame(tick);
-    })(0);
+    })(performance.now());
   }
 })();
 </script>
