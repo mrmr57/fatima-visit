@@ -15,7 +15,7 @@
     --bg:#150826; --bg-soft:#1f0f3d; --card:rgba(48,30,92,.48);
     --ink:#f6f1ff; --muted:#cfc2ee; --faint:#ab99d8;
     --violet:#a78bfa; --violet-soft:#c4a8ec; --violet-deep:#7c5cd6;
-    --accent:#f2b3c1; --line:rgba(196,168,236,.28); --pixel:#5D676E;
+    --accent:#cda8f7; --line:rgba(196,168,236,.28); --pixel:#5D676E;
     --shadow:0 24px 60px -28px rgba(0,0,0,.65);
   }
   *{box-sizing:border-box}
@@ -59,7 +59,7 @@
   h1{font-family:"Aref Ruqaa",serif;font-weight:700;
     font-size:clamp(3.2rem,10vw,5.6rem);line-height:1.55;margin:4px 0 0;color:#fdf7ef;
     text-shadow:0 2px 34px rgba(28,15,51,.5)}
-  h1 .rose{color:#f2b3c1}
+  h1 .name-accent{color:var(--accent)}
   .hero-sub{color:rgba(244,238,255,.92);max-width:600px;margin:10px auto 34px;font-size:1.12rem;
     text-shadow:0 1px 16px rgba(28,15,51,.6)}
 
@@ -175,7 +175,7 @@
 
 <header class="hero">
   <div class="eyebrow rise">من أول صور تلسكوب رومان</div>
-  <h1 class="rise d1">بكسل <span class="rose">محمد</span></h1>
+  <h1 class="rise d1">بكسل <span class="name-accent">محمد</span></h1>
   <p class="hero-sub rise d2">من بين أكثر من مليار بكسل في صورة مجمّع سديم كارينا، صار هذا البكسل رسميًا من نصيب محمد.</p>
 
   <div class="frame-wrap rise d3">
@@ -329,7 +329,7 @@
   var cv = document.getElementById('dust');
   if (cv && !reduced) {
     var ctx = cv.getContext('2d'), motes = [], stars = [], meteors = [], W, H;
-    var colors = ['167,139,250','196,168,236','242,179,193'];
+    var colors = ['167,139,250','196,168,236','216,180,254'];
     var nextMeteor = performance.now() + 1400;
     function size(){
       W = cv.width = window.innerWidth; H = cv.height = window.innerHeight;
